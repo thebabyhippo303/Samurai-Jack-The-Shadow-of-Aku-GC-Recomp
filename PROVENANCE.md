@@ -6,13 +6,13 @@
 
 `build.py` checks the game ID and `main.dol` before it uses a disc.
 
-## Finished programs, version 0.1.2
+## Finished programs, version 0.1.3
 
 | System | File | SHA-256 |
 | :--- | :--- | :--- |
-| Linux x86-64 | `jack-gjce8p-linux-x86_64.run` | `86478b75093e080c7d2c4a38476cb0be0af7cbdf4cf36d8f6e512279fc218205` |
-| Windows x64 | `jack-gjce8p-windows-x86_64.exe` | `b28b76d22cfa0287ea8cdc04fce8e498b80892c5adc6b72bd3b839ffb46e79ce` |
-| Android arm64 | `jack-gjce8p-android-arm64.apk` | `d4d5928477234d80ab75585446bb2a2a4040d59ad82b7a65e6a97803e44fbf35` |
+| Linux x86-64 | `jack-gjce8p-linux-x86_64.run` | `1816d7fb2c7998c70faebc4c456e2b83985dc6915df55030c103eafc975ffe1a` |
+| Windows x64 | `jack-gjce8p-windows-x86_64.exe` | `2195d0637b7cde12c4fdeaa10f2bd21574aa69f80bbe051355f5a578402a67d3` |
+| Android arm64 | `jack-gjce8p-android-arm64.apk` | `c5b7be87a6fe9d9a731978ea0d0ff88eeb5b66b5320d93eb2a5bd8f513046b13` |
 
 These record how the programs were made. They don't say how far the game has been played.
 
@@ -20,8 +20,8 @@ These record how the programs were made. They don't say how far the game has bee
 
 | Part | Source | Revision |
 | :--- | :--- | :--- |
-| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `9e01e422b768555d38527932767de7668082ea2d` |
-| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.18` |
+| Host | https://github.com/thebabyhippo303/Kami-No-Shinden | `5edcd97a8040bb4d02544514998df20b15785244` |
+| Renderer | https://github.com/thebabyhippo303/eye-of-providence | `v0.1.21` |
 | Lifter | https://github.com/thebabyhippo303/Nimbus-Lifter | `3afce85e80091062fe991789825548c9d95c1408` |
 | SDL 3.4.10 | https://github.com/libsdl-org/SDL | `12b34280415ec8418c864408b93d008a20a6530687ee613d60bfbd20411f2785` (archive SHA-256) |
 
