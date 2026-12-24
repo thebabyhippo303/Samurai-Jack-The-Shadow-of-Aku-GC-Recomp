@@ -1,0 +1,26 @@
+{
+  "title": "jack",
+  "slug": "jack-gjce8p",
+  "version": "0.1.0",
+  "android_package": "org.nimbusrecomp.jack",
+  "games": [
+    {
+      "id": "GJCE8P",
+      "title": "jack",
+      "console": "gc",
+      "main_dol_sha256": "744bbf81c8e07f54acfb04bf26d01b1ff2a6ad64083712c5e29de94df2155242",
+      "target_fps": 0,
+      "idle": "",
+      "lift": {
+        "folder": "lift",
+        "options": [
+          "--pipeline",
+          "chain",
+          "--opt",
+          "O2"
+        ],
+        "disc_files": []
+      }
+    }
+  ]
+}

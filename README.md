@@ -1,0 +1,97 @@
+<div align="center">
+
+<img src="launcher/icon.png" alt="Samurai Jack: The Shadow of Aku emblem" width="128">
+
+# Samurai Jack: The Shadow of Aku
+
+**Native static recompilation of *Samurai Jack: The Shadow of Aku* (GameCube, USA · `GJCE8P`) for Linux x86-64, Windows x64, and Android arm64**
+
+[![License: GPL-3.0-only](https://img.shields.io/badge/license-GPL--3.0--only-blue.svg)](LICENSE)
+[![Release: v0.1.0](https://img.shields.io/badge/Release-v0.1.0%20(Linux%20%2B%20Windows%20%2B%20Android)-brightgreen)](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp/releases/tag/v0.1.0)
+[![Platform](https://img.shields.io/badge/platform-Linux%20x86--64%20%7C%20Windows%20x64%20%7C%20Android%20arm64-2f81f7.svg)](#quick-start)
+[![Host: Kami-No-Shinden](https://img.shields.io/badge/host-Kami--No--Shinden%209e01e42-8957e5.svg)](https://github.com/thebabyhippo303/Kami-No-Shinden)
+[![Lifter: Nimbus Lifter](https://img.shields.io/badge/lifter-Nimbus%20Lifter%203afce85-d29922.svg)](https://github.com/thebabyhippo303/Nimbus-Lifter)
+[![Renderer: Eye of Providence](https://img.shields.io/badge/renderer-Eye%20of%20Providence%20v0.1.16-0e8a16.svg)](https://github.com/thebabyhippo303/eye-of-providence)
+[![Visit nimbusrecomp.org](https://img.shields.io/badge/web-nimbusrecomp.org-ff69b4.svg)](https://nimbusrecomp.org)
+
+</div>
+
+---
+
+A native static-recompilation port of **Samurai Jack: The Shadow of Aku** (GameCube, USA, `GJCE8P`) built with the TNRP method and part of **[nimbusrecomp.org](https://nimbusrecomp.org)**: the game's PowerPC code is translated ahead of time to C (**[Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter)**) and built natively for your system. A clean GPL-3.0 host (**[Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden)**) supplies guest RAM, Flipper device registers, timing and interrupts, controllers, memory card, disc I/O, and audio mixing, while **[Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) (EoP)** renders graphics directly over Vulkan. There is no emulator and no interpreter anywhere in this project, and no fallback path.
+
+> **No game code or assets are in this repository or in any release.** You must supply your own legally dumped disc of the USA release (`GJCE8P`). The launcher checks the game ID and `main.dol` SHA-256 (`744bbf81…5242`) before launching.
+
+[Quick Start](#quick-start) · [What's in v0.1.0](#whats-in-v010) · [Controls & Hotkeys](#controls--hotkeys) · [Building from Source](#building-from-source) · [License & Provenance](#license--provenance)
+
+---
+
+## Quick Start
+
+### Prebuilt Launchers ([`v0.1.0` on Releases](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp/releases/tag/v0.1.0))
+
+Download the standalone launcher for your platform, open it, pick your legally dumped USA `GJCE8P` disc, and press **Play** — no coding or build toolchain required.
+
+| Platform | Download (`v0.1.0`) | Size | How to run |
+| :--- | :--- | ---: | :--- |
+| **Linux x86-64** | [`jack-gjce8p-linux-x86_64.run`](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp/releases/download/v0.1.0/jack-gjce8p-linux-x86_64.run) | 95.9 MiB | `chmod +x jack-gjce8p-linux-x86_64.run && ./jack-gjce8p-linux-x86_64.run` |
+| **Windows x64** | [`jack-gjce8p-windows-x86_64.exe`](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp/releases/download/v0.1.0/jack-gjce8p-windows-x86_64.exe) | 83.9 MiB | Double-click to launch |
+| **Android arm64** | [`jack-gjce8p-android-arm64.apk`](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp/releases/download/v0.1.0/jack-gjce8p-android-arm64.apk) | 83.5 MiB | Install APK, choose your disc, and tap **Play** |
+| **Checksums** | [`SHA256SUMS`](https://github.com/thebabyhippo303/Samurai-Jack-The-Shadow-of-Aku-GC-Recomp/releases/download/v0.1.0/SHA256SUMS) | — | Verify download integrity |
+
+**Supported disc formats:** `.iso`, `.gcm`, `.nkit.iso`, `.rvz`, `.wia`, `.ciso`, `.gcz`, `.zip`, `.7z`, and `.rar` (including multi-part `.rar` archives on desktop).
+
+---
+
+## What's in `v0.1.0`
+
+- **Three platforms out of the box:** standalone packages for **Linux x86-64**, **Windows x64**, and **Android arm64**.
+- **Measured performance:** **Stable 150–200 FPS at 4K resolution** on Intel integrated Arc graphics.
+- **Vulkan rendering (1×–6×):** Powered by [Eye of Providence `v0.1.16`](https://github.com/thebabyhippo303/eye-of-providence) with configurable internal resolution scaling, VSync, fullscreen, performance overlay (`F3`), and in-game menu (`F1`).
+- **Saves & save states:** Memory card saves and full-state save/load (`F5` / `F7` and `F1` menu).
+- **HD texture packs:** Load custom texture packs directly through the launcher.
+- **Broad disc intake:** Reads uncompressed, compressed, and archived GameCube disc images directly without manual unpacking.
+
+### Release Stack (`v0.1.0`)
+
+| Component | Source | Revision |
+| :--- | :--- | :--- |
+| Host | [Kami-No-Shinden](https://github.com/thebabyhippo303/Kami-No-Shinden) | `main @ 9e01e42` |
+| Renderer | [Eye of Providence](https://github.com/thebabyhippo303/eye-of-providence) | `v0.1.16` |
+| Translator | [Nimbus Lifter](https://github.com/thebabyhippo303/Nimbus-Lifter) | `main @ 3afce85` |
+
+---
+
+## Controls & Hotkeys
+
+GameCube controllers and standard gamepads work out of the box.
+
+| Key | Action |
+| :--- | :--- |
+| `F1` | Renderer menu (picture, scaling, performance, controls, save states) |
+| `F3` | Performance overlay |
+| `F5` / `F7` | Save state / load newest state |
+| `F11` | Toggle fullscreen |
+
+---
+
+## Building from Source
+
+See [`docs/BUILDING.md`](docs/BUILDING.md) for full build instructions using your own legally dumped USA `GJCE8P` disc.
+
+| Path | What it is |
+| :--- | :--- |
+| `build.py` | Builds from source with your own disc |
+| `lift/` | Translation recipe for `GJCE8P` |
+| `launcher/` | Desktop launcher source for Linux and Windows |
+| `android/` | Android application source |
+| `packaging/`, `tools/` | Single-file packaging scripts |
+| `versions.json` | Exact upstream revisions used for `v0.1.0` |
+
+---
+
+## License & Provenance
+
+This repository is licensed under **GPL-3.0-only** ([`LICENSE`](LICENSE)). Third-party components and their licenses are listed in [`PROVENANCE.md`](PROVENANCE.md) with full license texts in [`LICENSES/`](LICENSES/).
+
+No game code, assets, or copyrighted materials from *Samurai Jack: The Shadow of Aku* are included. *Samurai Jack: The Shadow of Aku* belongs to its respective rights holders, who are not affiliated with this project.
